@@ -1,3 +1,3 @@
-sampled 10:33
-laptop    cpu 6%   mem 41%   jobs: none
-buildbox  cpu 99%  mem 88%   jobs: search (astro build, pid 4471, running 229 min), pages-b (idle)
+sampled 07:24
+laptop    cpu 72%  mem 55%   jobs: pages-a
+buildbox  cpu 99%  mem 88%   jobs: search (astro build, pid 4471, running 39 min), pages-b (idle)

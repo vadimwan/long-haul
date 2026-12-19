@@ -21,7 +21,7 @@ open(f"{out}/BRIEF.md","w").write(f"""# Docs migration
 
 Move the product docs (212 pages) from Docusaurus to Astro Starlight, keep every URL, ship behind docs-next.example.com, then switch DNS.
 
-Started {sh('05:14')} today. Three workers run in parallel on two machines (laptop, buildbox).
+Repo: https://github.com/example/docs (CI on GitHub Actions). Started {sh('05:14')} today. Three workers run in parallel on two machines (laptop, buildbox).
 
 - pages-a: guides + tutorials (104 pages)
 - pages-b: API reference (108 pages)

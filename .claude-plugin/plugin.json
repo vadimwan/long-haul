@@ -1,6 +1,7 @@
 {
   "name": "long-haul",
   "version": "0.1.0",
-  "description": "Run agent jobs that last hours or days: briefs, three-block reports, watchers, a live report page, and finishing.",
+  "description": "Run agent jobs that last hours or days: briefs, 3-block reports, watchers, a live report page, and finishing.",
+  "author": { "name": "Vadim Popov", "url": "https://github.com/vadimwanders" },
   "license": "MIT"
 }

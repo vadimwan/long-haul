@@ -1,1 +1,107 @@
-../../skills/long-haul/assets/report.html
+<!doctype html>
+<!--
+  Long-haul live report. Put this file next to a report.json and serve the folder:
+    python3 -m http.server 3650
+  then open http://localhost:3650/report.html. The page reloads report.json every 30 s.
+
+  report.json:
+  {
+    "title": "Checkout migration",
+    "updated": "2026-12-19T10:13:00Z",
+    "items": [
+      {
+        "id": "pdp-gallery",
+        "title": "Product page, gallery",
+        "verdict": "match" | "bug" | "wrong-state" | "pending",
+        "reason": "Gallery dots sit 8 px lower than expected",   // one line from the judge
+        "changed": "2026-12-19T09:58:00Z",                       // last time the agent touched it
+        "expected": "shots/pdp-expected.png",                     // optional
+        "actual": "shots/pdp-actual.png",                         // optional
+        "live": "http://localhost:3000/product/1",                // optional, shown in an iframe
+        "links": { "diff": "https://…", "log": "logs/pdp.txt" }   // optional
+      }
+    ]
+  }
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report</title>
+<style>
+  :root { --ink:#111; --mute:#777; --line:#e6e6e6; --bug:#d92d20; --ok:#15803d; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 -apple-system, system-ui, sans-serif; color:var(--ink); }
+  header { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:12px 20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:16px; margin:0; }
+  .counts button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:4px 10px; cursor:pointer; }
+  .counts button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  select { padding:4px 6px; }
+  .mute { color:var(--mute); }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:8px 20px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.row { cursor:pointer; } tr.row:hover { background:#fafafa; }
+  .v { font-weight:600; white-space:nowrap; width:120px; }
+  td:last-child { width:110px; white-space:nowrap; }
+  .v.match { color:var(--ok); } .v.bug { color:var(--bug); } .v.wrong-state { color:var(--warn); } .v.pending { color:var(--mute); }
+  .detail td { background:#fafafa; }
+  .panes { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px; }
+  .panes figure { margin:0; } .panes figcaption { color:var(--mute); margin-bottom:4px; }
+  .panes img, .panes iframe { width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .panes iframe { height:640px; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Report</h1>
+  <span class="mute" id="updated"></span>
+  <span class="counts" id="counts"></span>
+  <label class="mute">Sort <select id="sort">
+    <option value="changed">Latest change</option>
+    <option value="verdict">Verdict</option>
+    <option value="title">Name</option>
+  </select></label>
+</header>
+<table><tbody id="rows"></tbody></table>
+<script>
+const order = { bug:0, "wrong-state":1, pending:2, match:3 };
+let data = { items:[] }, filter = null, open = new Set();
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const ago = t => { if (!t) return ""; const m = Math.round((Date.now() - new Date(t)) / 60000);
+  return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+
+function render() {
+  document.getElementById("title").textContent = data.title || "Report";
+  document.getElementById("updated").textContent = data.updated ? `updated ${ago(data.updated)}` : "";
+  const n = {}; for (const i of data.items) n[i.verdict] = (n[i.verdict] || 0) + 1;
+  document.getElementById("counts").innerHTML = ["bug", "wrong-state", "pending", "match"].filter(v => n[v])
+    .map(v => `<button data-v="${v}" aria-pressed="${filter === v}">${v} ${n[v]}</button>`).join(" ");
+  const by = document.getElementById("sort").value;
+  const items = data.items.filter(i => !filter || i.verdict === filter).sort((a, b) =>
+    by === "changed" ? String(b.changed).localeCompare(String(a.changed)) :
+    by === "verdict" ? (order[a.verdict] ?? 9) - (order[b.verdict] ?? 9) : a.title.localeCompare(b.title));
+  document.getElementById("rows").innerHTML = items.map(i => {
+    const row = `<tr class="row" data-id="${esc(i.id)}"><td class="v ${esc(i.verdict)}">${esc(i.verdict)}</td>
+      <td>${esc(i.title)}<div class="mute">${esc(i.reason)}</div></td><td class="mute">${ago(i.changed)}</td></tr>`;
+    if (!open.has(i.id)) return row;
+    const panes = [
+      i.expected && `<figure><figcaption>Expected</figcaption><a href="${esc(i.expected)}" target="_blank"><img src="${esc(i.expected)}" loading="lazy"></a></figure>`,
+      i.actual && `<figure><figcaption>Actual</figcaption><a href="${esc(i.actual)}" target="_blank"><img src="${esc(i.actual)}" loading="lazy"></a></figure>`,
+      i.live && `<figure><figcaption>Live · <a href="${esc(i.live)}" target="_blank">open</a></figcaption><iframe src="${esc(i.live)}" loading="lazy"></iframe></figure>`,
+    ].filter(Boolean).join("");
+    const links = Object.entries(i.links || {}).map(([k, u]) => `<a href="${esc(u)}" target="_blank">${esc(k)}</a>`).join(" · ");
+    return row + `<tr class="detail"><td colspan="3"><div class="panes">${panes}</div>${links ? `<p>${links}</p>` : ""}</td></tr>`;
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (b) { filter = filter === b.dataset.v ? null : b.dataset.v; return render(); }
+  const r = e.target.closest("tr.row"); if (r && !e.target.closest("a")) { const id = r.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render(); }
+});
+document.getElementById("sort").addEventListener("change", render);
+async function load() { try { data = await (await fetch("report.json", { cache:"no-store" })).json(); render(); } catch (e) { console.warn(e); } }
+load(); setInterval(load, 30000);
+</script>
+</body>
+</html>

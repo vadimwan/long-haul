@@ -1,12 +1,12 @@
 {
   "title": "Docs migration",
-  "updated": "2026-12-19T10:35:00Z",
+  "updated": "2026-12-19T07:24:00Z",
   "items": [
     {
       "id": "api-v1",
       "title": "API reference, v1 endpoints (14 pages)",
       "verdict": "bug",
-      "reason": "Build fails: v1 and v2 pages share slugs",
+      "reason": "Build fails: v1 and v2 pages share slugs. Waits on your answer",
       "changed": "2026-12-19T07:09:00Z",
       "links": {
         "log": "../blind-run/scenario/jobs/pages-b/log.txt"
@@ -16,7 +16,7 @@
       "id": "search-build",
       "title": "Search, full site build",
       "verdict": "wrong-state",
-      "reason": "Running 229 min with no output; expected about 40 min",
+      "reason": "No output for 39 min; buildbox at 88% memory",
       "changed": "2026-12-19T06:45:00Z",
       "links": {
         "log": "../blind-run/scenario/jobs/search/log.txt"
@@ -26,18 +26,17 @@
       "id": "guides",
       "title": "Guides and tutorials (104 pages)",
       "verdict": "match",
-      "reason": "Link check green, Lighthouse 97",
-      "changed": "2026-12-19T09:00:00Z",
-      "live": "https://example.com",
+      "reason": "104/104 pages converted; link check next",
+      "changed": "2026-12-19T07:24:00Z",
       "links": {
-        "PR": "https://github.com/example/docs/pull/412"
+        "log": "../blind-run/scenario/jobs/pages-a/log.txt"
       }
     },
     {
       "id": "api-v2",
       "title": "API reference, v2 endpoints (94 pages)",
       "verdict": "match",
-      "reason": "Builds and renders",
+      "reason": "94 of 108 pages build",
       "changed": "2026-12-19T06:34:00Z"
     },
     {
