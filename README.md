@@ -41,20 +41,20 @@ Similar commands: Claude Code `/goal`, `/loop`, background tasks and scheduled r
 Claude Code plugin:
 
 ```
-/plugin marketplace add vadimwanders/long-haul
+/plugin marketplace add vadimwan/long-haul
 /plugin install long-haul@long-haul
 ```
 
 Any agent that supports skills (Codex, Cursor, Claude Code and others). Installs into the current project; add `-g` for all projects:
 
 ```sh
-npx skills add vadimwanders/long-haul
+npx skills add vadimwan/long-haul
 ```
 
 Or copy the folder by hand:
 
 ```sh
-git clone https://github.com/vadimwanders/long-haul
+git clone https://github.com/vadimwan/long-haul
 cp -r long-haul/skills/long-haul ~/.claude/skills/   # Claude Code
 cp -r long-haul/skills/long-haul ~/.agents/skills/   # Codex
 ```
