@@ -1,0 +1,4 @@
+05:34 start
+06:12 Pagefind index builds, 212 pages, 1.9 MB
+06:43 search UI wired, keyboard shortcut kept (/)
+06:45 running full site build on buildbox to measure index time

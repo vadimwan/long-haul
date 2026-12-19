@@ -1,0 +1,6 @@
+{
+  "name": "long-haul",
+  "version": "0.1.0",
+  "description": "Run agent jobs that last hours or days: briefs, three-block reports, watchers, a live report page, and finishing.",
+  "license": "MIT"
+}

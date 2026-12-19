@@ -1,0 +1,8 @@
+{
+  "name": "long-haul",
+  "description": "The long-haul skill as a Claude Code plugin",
+  "owner": { "name": "vadimwanders" },
+  "plugins": [
+    { "name": "long-haul", "source": "./" }
+  ]
+}

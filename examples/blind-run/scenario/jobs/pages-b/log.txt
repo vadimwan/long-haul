@@ -1,0 +1,5 @@
+05:18 start, 108 pages
+06:34 generator for OpenAPI pages ported, 108 pages generated
+07:09 14 pages fail build: duplicate slug for v1/v2 endpoints
+07:13 QUESTION: v1 endpoints are deprecated since March. Keep /v1 reference pages (14 pages, needs slug rework ~40 min) or drop them and redirect to /v2? Waiting for answer.
+07:13 waiting on answer (polling inbox every 60 s)

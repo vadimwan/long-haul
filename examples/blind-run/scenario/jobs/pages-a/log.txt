@@ -1,0 +1,8 @@
+05:16 start, 104 pages
+06:24 60/104 converted, 3 MDX components rewritten (Tabs, Admonition, CodeBlock)
+07:24 104/104 converted
+07:44 link check: 7 broken anchors, fixing
+08:14 link check green
+08:22 PR opened: https://github.com/example/docs/pull/412
+08:59 preview: https://pr-412.docs-next.example.com  Lighthouse 97
+09:00 DONE

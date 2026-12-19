@@ -1,0 +1,51 @@
+{
+  "title": "Docs migration",
+  "updated": "2026-12-19T10:35:00Z",
+  "items": [
+    {
+      "id": "api-v1",
+      "title": "API reference, v1 endpoints (14 pages)",
+      "verdict": "bug",
+      "reason": "Build fails: v1 and v2 pages share slugs",
+      "changed": "2026-12-19T07:09:00Z",
+      "links": {
+        "log": "../blind-run/scenario/jobs/pages-b/log.txt"
+      }
+    },
+    {
+      "id": "search-build",
+      "title": "Search, full site build",
+      "verdict": "wrong-state",
+      "reason": "Running 229 min with no output; expected about 40 min",
+      "changed": "2026-12-19T06:45:00Z",
+      "links": {
+        "log": "../blind-run/scenario/jobs/search/log.txt"
+      }
+    },
+    {
+      "id": "guides",
+      "title": "Guides and tutorials (104 pages)",
+      "verdict": "match",
+      "reason": "Link check green, Lighthouse 97",
+      "changed": "2026-12-19T09:00:00Z",
+      "live": "https://example.com",
+      "links": {
+        "PR": "https://github.com/example/docs/pull/412"
+      }
+    },
+    {
+      "id": "api-v2",
+      "title": "API reference, v2 endpoints (94 pages)",
+      "verdict": "match",
+      "reason": "Builds and renders",
+      "changed": "2026-12-19T06:34:00Z"
+    },
+    {
+      "id": "redirects",
+      "title": "Redirect map for removed pages",
+      "verdict": "pending",
+      "reason": "Waits on the v1 decision",
+      "changed": "2026-12-19T05:18:00Z"
+    }
+  ]
+}
