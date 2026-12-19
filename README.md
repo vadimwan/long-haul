@@ -45,7 +45,7 @@ Claude Code plugin:
 /plugin install long-haul@long-haul
 ```
 
-Any agent that supports skills:
+Any agent that supports skills (Codex, Cursor, Claude Code and others). Installs into the current project; add `-g` for all projects:
 
 ```sh
 npx skills add vadimwanders/long-haul
@@ -55,7 +55,8 @@ Or copy the folder by hand:
 
 ```sh
 git clone https://github.com/vadimwanders/long-haul
-cp -r long-haul/skills/long-haul ~/.claude/skills/
+cp -r long-haul/skills/long-haul ~/.claude/skills/   # Claude Code
+cp -r long-haul/skills/long-haul ~/.agents/skills/   # Codex
 ```
 
 The skill loads on long jobs. To call it by name, use `/long-haul:long-haul` after a plugin install, or `/long-haul` after a manual copy.
