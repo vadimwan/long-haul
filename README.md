@@ -8,16 +8,14 @@ The right side is unedited output from fresh agents with the skill, woken by a w
 
 ## Why, when there is /goal?
 
-Agent tools already have commands for long runs. Claude Code has `/goal`, which keeps working until a condition you set is met, plus `/loop`, background tasks and scheduled cloud runs. Codex CLI has its own `/goal` with pause, resume and token budgets. Cursor runs cloud agents for hours on remote machines. They all answer 1 question: keep going until done.
+long-haul complements `/goal`, `/loop` and similar commands. It is not a replacement. A goal command keeps the agent going until the job is done. long-haul shows you what happens on the way:
 
-long-haul does not replace them. It is a skill that runs inside them and answers the questions they leave open:
+- what changed in the last 10 minutes, without asking;
+- what is stuck, silent or waiting on you, with a link to act;
+- whether the machines are busy and none is running out of memory;
+- where to check every result in 1 click.
 
-- What happened in the last 10 minutes, without asking?
-- What is stuck, what is silent, and what is waiting on me?
-- Are the machines busy, and is any of them about to run out of memory?
-- Where can I check the results with 1 click?
-
-Use them together: the goal command sets the finish line, long-haul keeps the run visible and the machines well used on the way there.
+Similar commands: Claude Code `/goal`, `/loop`, background tasks and scheduled runs; Codex CLI `/goal`; Cursor cloud agents.
 
 ## 5 practices
 
