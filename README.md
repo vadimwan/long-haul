@@ -1,6 +1,8 @@
 # long-haul
 
-A skill for agent jobs that run for hours or days. It works with Claude Code and any agent that reads `SKILL.md` skills.
+A skill that keeps long-running agent sessions from getting stuck: a short report every 3-10 minutes, stalled jobs flagged early and auto-healed, blockers surfaced and reported to a human asap.
+
+Works with Claude Code, Codex and any agent that reads `SKILL.md` skills.
 
 ![Left: an agent without the skill, busy with tool calls; a worker's question sits in a log line and you have to ask for progress. Right: with the skill, a 3-block report every 10 minutes with a link to the live report page, and a status line under the input box.](docs/hero-v2.png)
 
