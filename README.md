@@ -2,7 +2,7 @@
 
 A skill for agent jobs that run for hours or days. It works with Claude Code and any agent that reads `SKILL.md` skills.
 
-![Left: an agent without the skill, busy with tool calls; a worker's question sits in a log line and you have to ask for progress. Right: with the skill, a 3-block report every 10 minutes with a link to the live report page, and a status line under the input box.](docs/hero.png)
+![Left: an agent without the skill, busy with tool calls; a worker's question sits in a log line and you have to ask for progress. Right: with the skill, a 3-block report every 10 minutes with a link to the live report page, and a status line under the input box.](docs/hero-v2.png)
 
 The right side is unedited output from fresh agents with the skill, woken by a watcher on a frozen copy of the job; see [examples/blind-run](examples/blind-run). The left side is a reconstruction of a typical session without watchers.
 
@@ -21,11 +21,20 @@ Use them together: the goal command sets the finish line, long-haul keeps the ru
 
 ## 5 practices
 
-1. **Brief agents like peers.** Goal, scope, stop condition, permissions, their own folder, pinned inputs. Fresh agent per round.
-2. **Small reports, often.** On every watcher fire: a bold time line, then Done / Running / Needs you, 1 short line per item, the report link last. A status line under the input box answers "where are we" at a glance.
-3. **Never trust silence.** A job watcher, a stale detector, a machine balancer and an independent pace monitor run in the background.
-4. **A live report page.** Local, clickable, sorted by latest change, live result next to screenshots, side by side for disputed items.
-5. **Finish.** Fix first, 1 review per round, backlog the rest, clean up.
+1. **Brief agents like peers**<br>
+   Goal, scope, stop condition, permissions, their own folder, pinned inputs. Fresh agent per round.
+
+2. **Small reports, often**<br>
+   On every watcher fire: a bold time line, then Done / Running / Needs you, 1 short line per item, the report link last. A status line under the input box answers "where are we" at a glance.
+
+3. **Never trust silence**<br>
+   A job watcher, a stale detector, a machine balancer and an independent pace monitor run in the background.
+
+4. **A live report page**<br>
+   Local, clickable, sorted by latest change, live result next to screenshots, side by side for disputed items.
+
+5. **Finish**<br>
+   Fix first, 1 review per round, backlog the rest, clean up.
 
 ## Install
 
