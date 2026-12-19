@@ -1,6 +1,6 @@
 ---
 name: long-haul
-description: Run agent jobs that last hours or days without losing the plot. Use when a task will outlive a sitting - overnight builds, multi-agent efforts, long test or migration runs, work spread over several machines or sessions. Covers how to brief agents, how to report progress, which watchers to keep running, the live report page, and how to finish. Complements a goal or loop command; it does not replace 1.
+description: Run agent jobs that last hours or days without losing the plot. Use when a task will outlive a sitting - overnight builds, multi-agent efforts, long test or migration runs, work spread over several machines or sessions. Covers how to brief agents, how to report progress, which watchers to keep running, the live report page, and how to finish. Complements a goal or loop command; it is not a replacement.
 ---
 
 # Long haul
@@ -21,7 +21,7 @@ Write principles, not lists of cases; the agent has common sense. Start a fresh 
 
 ## 2. Small reports, often, in 3 blocks
 
-Report on every watcher fire, every 3 to 10 minutes, not once at the end. Many small reports beat 1 long one: a blocker reaches the person minutes after it appears, not hours later inside a wall of text.
+Report on every watcher fire, every 3 to 10 minutes, not once at the end. Many small reports beat a long one: a blocker reaches the person minutes after it appears, not hours later inside a wall of text.
 
 Each report is read in 5 seconds: a bold time line, the 3 blocks separated by blank lines, then the report link. Every line follows its block's pattern, so the eye knows where to look:
 

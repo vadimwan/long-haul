@@ -6,7 +6,14 @@ Works with Claude Code, Codex and any agent that reads `SKILL.md` skills.
 
 ![Left: an agent without the skill, busy with tool calls; a worker's question sits in a log line and you have to ask for progress. Right: with the skill, a 3-block report every 10 minutes with a link to the live report page, and a status line under the input box.](docs/hero-v2.png)
 
-The right side is unedited output from fresh agents with the skill, woken by a watcher on a frozen copy of the job; see [examples/blind-run](examples/blind-run). The left side is a reconstruction of a typical session without watchers.
+## Problems it solves
+
+1. No regular, clear progress reports
+2. Stuck or stale subagents and processes
+3. Endless improvement work (vague success criteria)
+4. No intermediate results to review
+5. So it's hard to steer the session
+6. No clear list of blockers that need a human
 
 ## Why, when there is /goal?
 
@@ -21,20 +28,20 @@ Similar commands: Claude Code `/goal`, `/loop`, background tasks and scheduled r
 
 ## 5 practices
 
-1. **Brief agents like peers**<br>
-   Goal, scope, stop condition, permissions, their own folder, pinned inputs. Fresh agent per round.
+1. **Brief**<br>
+   Goal, scope, permissions, their own folder, pinned inputs. Fresh agent per round.
 
-2. **Small reports, often**<br>
+2. **Short reports, often**<br>
    On every watcher fire: a bold time line, then Done / Running / Needs you, 1 short line per item, the report link last. A status line under the input box answers "where are we" at a glance.
 
-3. **Never trust silence**<br>
+3. **Watchers**<br>
    A job watcher, a stale detector, a machine balancer and an independent pace monitor run in the background.
 
-4. **A live report page**<br>
+4. **Live reviewable report**<br>
    Local, clickable, sorted by latest change, live result next to screenshots, side by side for disputed items.
 
-5. **Finish**<br>
-   Fix first, 1 review per round, backlog the rest, clean up.
+5. **Success criteria**<br>
+   Agreed scope and a stop condition. 1 review per round; once its items land, the rest goes to a backlog. Fix first, clean up at the end.
 
 ## Install
 
